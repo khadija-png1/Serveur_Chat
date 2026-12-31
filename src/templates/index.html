@@ -1,0 +1,104 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CryptoPulse</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+</head>
+<body>
+  <!-- Auth -->
+  <section id="auth-view" class="auth-shell">
+    <form id="auth-form" class="auth-card">
+      <div class="auth-head">
+        <div class="logo">CP</div>
+        <h1>CryptoPulse</h1>
+      </div>
+      <div class="field">
+        <label for="auth-user">Utilisateur</label>
+        <input id="auth-user" required minlength="3" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="auth-pass">Mot de passe</label>
+        <input id="auth-pass" type="password" required minlength="8" autocomplete="current-password" />
+      </div>
+      <div class="auth-row">
+        <button type="submit" id="btn-login">Connexion</button>
+        <button type="button" class="ghost" id="btn-register">Inscription</button>
+      </div>
+      <div id="auth-err" class="auth-err"></div>
+    </form>
+  </section>
+
+  <!-- App -->
+  <section id="app-view" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">CP</div>
+        <span>CryptoPulse</span>
+        <span class="presence">
+          <span class="dot"></span>
+          <span id="me-label">-</span>
+        </span>
+      </div>
+      <div class="top-actions">
+        <span class="pill ok">TLS / WSS</span>
+        <span id="ws-pill" class="pill">WS : hors ligne</span>
+        <button type="button" class="ghost" id="btn-lab">Labo Bit-Flip</button>
+        <button type="button" class="ghost" id="btn-logout">Déconnexion</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="search-box">
+          <input id="user-search" placeholder="Rechercher un utilisateur..." autocomplete="off" />
+          <div id="search-list" class="search-list"></div>
+        </div>
+        <div id="conv-list" class="conv-list"></div>
+      </aside>
+
+      <main class="chat">
+        <div class="chat-bar">
+          <div>
+            <div id="peer-title" class="chat-title">Salon Général</div>
+            <div id="peer-sub" class="chat-sub">Salon commun</div>
+          </div>
+          <div class="crypto-ctl">
+            <span id="suite-pill" class="pill ok">AES-GCM</span>
+            <button type="button" class="ghost" id="btn-switch-suite">Changer chiffrement</button>
+          </div>
+        </div>
+
+        <div id="feed" class="feed"></div>
+
+        <div class="composer">
+          <input id="msg-input" placeholder="Message..." autocomplete="off" />
+          <button type="button" id="btn-send">Envoyer</button>
+        </div>
+      </main>
+    </div>
+
+    <div id="lab-drawer" class="drawer hidden">
+      <div class="drawer-head">
+        <strong>Labo Bit-Flip</strong>
+        <button type="button" class="ghost" id="btn-lab-close" style="padding:3px 8px;">x</button>
+      </div>
+      <div class="drawer-row">
+        <input id="bf-text" value="transfert=100EUR" style="flex:1;" />
+        <select id="bf-suite">
+          <option value="AES-GCM">AES-GCM</option>
+          <option value="DES-LAB">DES-LAB</option>
+        </select>
+      </div>
+      <div class="drawer-row">
+        <input id="bf-idx" type="number" min="0" value="0" style="width:76px;" />
+        <button type="button" class="warn" id="btn-bf-run">Tester</button>
+      </div>
+      <pre id="bf-out">-</pre>
+    </div>
+  </section>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
